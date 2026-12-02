@@ -1,0 +1,18 @@
+# 推送到 main、提 PR 时：跑两个样例的全部检查，生成样例网页（tools/selftest.py）
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Self-test (checks of both examples, build their pages)
+        run: python3 tools/selftest.py

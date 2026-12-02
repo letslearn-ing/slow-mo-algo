@@ -1,0 +1,29 @@
+# 推送 vX.Y.Z 标签时：检查 → 打 zip → 发 GitHub Release（说明取自 CHANGELOG.md 的同版本一节）
+# 标签必须和 skills/slow-mo-algo/SKILL.md 里的 metadata.version 一致，否则不发布。
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Self-test
+        run: python3 tools/selftest.py
+      - name: Package
+        run: python3 tools/package.py --tag "$GITHUB_REF_NAME"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" "dist/slow-mo-algo-$GITHUB_REF_NAME.zip"
+          --title "slow-mo-algo $GITHUB_REF_NAME"
+          --notes-file dist/notes.md
+          --verify-tag

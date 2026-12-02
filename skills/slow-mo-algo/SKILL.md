@@ -1,10 +1,10 @@
 ---
 name: slow-mo-algo
 description: Turns an algorithm problem into a click-through web slideshow that explains it in slow motion, one animated action per press of Space under each subtitle sentence, with verified code (C++ by default; also Python, Go, Java, JavaScript, TypeScript, PHP). Use when the user sends a coding or algorithm problem (text, image or link) and wants it explained, taught, walked through, or turned into slides, or invokes slow-mo-algo.
-license: See LICENSE.txt; bundled fonts are under the SIL Open Font License 1.1 (assets/fonts).
+license: MIT (see LICENSE.txt); bundled fonts are under the SIL Open Font License 1.1 (assets/fonts).
 compatibility: Needs Python 3.8+ to run the scripts, plus the compiler or runtime of the chosen code language. A web browser to view the result.
 metadata:
-  version: "0.6"
+  version: "0.6.0"
 ---
 
 # slow-mo-algo
