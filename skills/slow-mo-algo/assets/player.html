@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{LANG}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+{{FONTS}}
+{{CSS}}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <div id="bar">
+      <div id="title"></div>
+      <div id="section"></div>
+      <div id="spacer"></div>
+      <div id="autoBadge"></div>
+      <div id="count"></div>
+      <button class="btn" id="theme" type="button"></button>
+    </div>
+    <div id="stage">
+      <div class="slot" id="slot-top"></div>
+      <div class="slot" id="slot-main"></div>
+      <div class="slot" id="slot-side"></div>
+    </div>
+    <svg id="overlay" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="ovh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs></svg>
+    <div id="ghosts"></div>
+    <div id="sub"></div>
+    <div id="dots"></div>
+    <div id="hint"></div>
+    <div id="progress"><i></i></div>
+  </div>
+</div>
+<script>window.LESSON = {{DATA}};</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

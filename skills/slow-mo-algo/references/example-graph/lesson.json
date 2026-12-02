@@ -1,0 +1,2656 @@
+{
+ "format": "slow-mo-algo/2",
+ "title": "快递站到各村的最短距离",
+ "lang": "zh",
+ "codeLang": "cpp",
+ "problem": "# 快递站到各村的最短距离\n## Description\n有 n 个村子，按 1 至 n 编号，快递站在 1 号村子。村子之间有 m 条路，路的两头是不同的村子，来回都能走，任意两个村子间至多一条路，路长 w 米。求快递站到每个村子最近是多少米，走不到的村子答 -1。\n## Input\n第一行是 n、m；再有 m 行，各给出 u、v、w：u 号和 v 号村子间的路长 w 米。\n## Output\n输出一行：第 i 个数是 1 号村子到 i 号村子最近是多少米，走不到的写 -1。\n## Limits\n1 ≤ n ≤ 1000，0 ≤ m ≤ 10000，1 ≤ u, v ≤ n，u ≠ v，1 ≤ w ≤ 1000\n## Samples\ninput:\n5 7\n1 2 4\n1 3 1\n1 4 6\n2 3 2\n2 4 1\n3 4 7\n4 5 3\noutput:\n0 3 1 4 7\n",
+ "components": {
+  "prob": {
+   "type": "card",
+   "slot": "top",
+   "title": "快递站到各村的最短距离",
+   "text": "有 n 个村子，按 1 至 n 编号，快递站在 1 号村子。\n村子之间有 m 条路，来回都能走，每条路长 w 米。\n求快递站到每个村子最近是多少米，走不到的输出 -1。\n1 ≤ n ≤ 1000，0 ≤ m ≤ 10000，1 ≤ w ≤ 1000"
+  },
+  "g": {
+   "type": "graph",
+   "slot": "main",
+   "label": "小地图（单位：米）",
+   "nodes": [
+    {
+     "id": "A",
+     "x": 6,
+     "y": 82
+    },
+    {
+     "id": "B",
+     "x": 38,
+     "y": 10
+    },
+    {
+     "id": "C",
+     "x": 38,
+     "y": 56
+    },
+    {
+     "id": "D",
+     "x": 70,
+     "y": 82
+    },
+    {
+     "id": "E",
+     "x": 96,
+     "y": 82
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "w": 4
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "w": 1
+    },
+    {
+     "from": "A",
+     "to": "D",
+     "w": 6
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "w": 2
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "w": 1
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "w": 7
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "w": 3
+    }
+   ]
+  },
+  "routes": {
+   "type": "vars",
+   "slot": "side",
+   "label": "路线",
+   "items": [
+    [
+     "A-D-E",
+     ""
+    ],
+    [
+     "A-B-D-E",
+     ""
+    ],
+    [
+     "A-C-D-E",
+     ""
+    ],
+    [
+     "A-C-B-D-E",
+     ""
+    ],
+    [
+     "A-B-C-D-E",
+     ""
+    ]
+   ]
+  },
+  "grow": {
+   "type": "vars",
+   "slot": "side",
+   "label": "每两个村子都有路时，路线的条数",
+   "items": [
+    [
+     "8 个村子",
+     ""
+    ],
+    [
+     "10 个村子",
+     ""
+    ]
+   ]
+  },
+  "dist": {
+   "type": "array",
+   "slot": "side",
+   "label": "dist：从 A 出发目前知道的最近米数",
+   "base": 1,
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "bad": {
+   "type": "vars",
+   "slot": "side",
+   "label": "按路最少走",
+   "items": [
+    [
+     "几条路",
+     ""
+    ],
+    [
+     "米数",
+     ""
+    ],
+    [
+     "最近",
+     ""
+    ]
+   ]
+  },
+  "eq": {
+   "type": "formula",
+   "slot": "top",
+   "parts": [
+    "dist[v]",
+    " = "
+   ]
+  },
+  "code": {
+   "type": "code",
+   "slot": "side"
+  },
+  "term": {
+   "type": "term",
+   "slot": "main"
+  }
+ },
+ "verify": {
+  "solution": "solution.cpp",
+  "tests": [
+   {
+    "in": "5 7\n1 2 4\n1 3 1\n1 4 6\n2 3 2\n2 4 1\n3 4 7\n4 5 3\n",
+    "out": "0 3 1 4 7\n"
+   },
+   {
+    "in": "3 1\n1 2 5\n",
+    "out": "0 5 -1\n"
+   },
+   {
+    "in": "1 0\n",
+    "out": "0\n"
+   },
+   {
+    "in": "4 3\n1 2 1000\n2 3 1000\n3 4 1000\n",
+    "out": "0 1000 2000 3000\n"
+   }
+  ],
+  "stress": {
+   "gen": "gen.py",
+   "brute": "brute.py",
+   "rounds": 300
+  },
+  "trace": {
+   "program": "trace.py",
+   "input": ""
+  }
+ },
+ "steps": [
+  {
+   "section": "problem",
+   "say": "题目说，有 n 个村子，快递站在 1 号村子。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "show",
+     "id": "prob"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "有 n 个村子",
+     "words": "有 n 个村子"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "快递站在 1 号村子",
+     "words": "快递站在 1 号村子"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "村子之间有 m 条路，来回都能走，每条路长 w 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "有 n 个村子"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "快递站在 1 号村子"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "有 m 条路",
+     "words": "有 m 条路"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "来回都能走",
+     "words": "来回都能走"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "每条路长 w 米",
+     "words": "每条路长 w 米"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "要求快递站到每个村子最近是多少米，走不到的就输出 -1。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "有 m 条路"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "来回都能走"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "每条路长 w 米"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "每个村子最近是多少米",
+     "words": "到每个村子最近是多少米"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "走不到的输出 -1",
+     "words": "走不到的就输出 -1"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "路的长度最少是 1 米，后面讲为什么这个办法对，要用到这一点。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "每个村子最近是多少米"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "走不到的输出 -1"
+    },
+    {
+     "op": "pink",
+     "id": "prob",
+     "at": "1 ≤ w ≤ 1000",
+     "words": "路的长度最少是 1 米"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "拿这张小地图当例子，5 个村子，7 条路，快递站在 A。",
+   "do": [
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "1 ≤ w ≤ 1000"
+    },
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "show",
+     "id": "g",
+     "words": "拿这张小地图当例子"
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "many": true,
+     "words": "5 个村子"
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": [
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true,
+     "words": "7 条路"
+    },
+    {
+     "op": "pink",
+     "id": "g",
+     "at": "A",
+     "words": "快递站在 A"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "为了不和路的长度混在一起，村子用字母 A 到 E 来叫。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": [
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true,
+     "words": "路的长度"
+    },
+    {
+     "op": "count",
+     "id": "g",
+     "at": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "auto": true,
+     "words": "字母 A 到 E"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "先看从 A 到 E 的一条路线，A、D、E，6 加 3 等于 9 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true
+    },
+    {
+     "op": "show",
+     "id": "routes",
+     "words": "从 A 到 E 的一条路线"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "r",
+     "words": "A、D、E"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "g",
+       "at": "A-D"
+      },
+      {
+       "id": "g",
+       "at": "D-E"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "routes",
+      "at": "A-D-E"
+     },
+     "words": "6 加 3 等于 9 米"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "再看 A、B、D、E，4 加 1 加 3 等于 8 米，比 9 米近。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "r"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "B",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "r",
+     "words": "A、B、D、E"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "g",
+       "at": "A-B"
+      },
+      {
+       "id": "g",
+       "at": "B-D"
+      },
+      {
+       "id": "g",
+       "at": "D-E"
+      }
+     ],
+     "expr": "{0} + {1} + {2}",
+     "into": {
+      "id": "routes",
+      "at": "A-B-D-E"
+     },
+     "words": "4 加 1 加 3 等于 8 米"
+    },
+    {
+     "op": "blink",
+     "id": "routes",
+     "at": "A-D-E",
+     "words": "比 9 米近"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "剩下的路线也一条一条算出来。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "r"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "C",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "r",
+     "words": "一条一条算出来"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "g",
+       "at": "A-C"
+      },
+      {
+       "id": "g",
+       "at": "C-D"
+      },
+      {
+       "id": "g",
+       "at": "D-E"
+      }
+     ],
+     "expr": "{0} + {1} + {2}",
+     "into": {
+      "id": "routes",
+      "at": "A-C-D-E"
+     },
+     "words": "一条一条算出来",
+     "auto": true
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "r"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "r",
+     "words": "一条一条算出来"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "g",
+       "at": "A-C"
+      },
+      {
+       "id": "g",
+       "at": "B-C"
+      },
+      {
+       "id": "g",
+       "at": "B-D"
+      },
+      {
+       "id": "g",
+       "at": "D-E"
+      }
+     ],
+     "expr": "{0} + {1} + {2} + {3}",
+     "into": {
+      "id": "routes",
+      "at": "A-C-B-D-E"
+     },
+     "words": "一条一条算出来",
+     "auto": true
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "r"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "r",
+     "words": "一条一条算出来"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "g",
+       "at": "A-B"
+      },
+      {
+       "id": "g",
+       "at": "B-C"
+      },
+      {
+       "id": "g",
+       "at": "C-D"
+      },
+      {
+       "id": "g",
+       "at": "D-E"
+      }
+     ],
+     "expr": "{0} + {1} + {2} + {3}",
+     "into": {
+      "id": "routes",
+      "at": "A-B-C-D-E"
+     },
+     "words": "一条一条算出来",
+     "auto": true
+    }
+   ],
+   "label": "routes"
+  },
+  {
+   "section": "problem",
+   "say": "从 A 到 E 一共 5 条路线，最近的是 A、C、B、D、E，7 米。",
+   "do": [
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "r"
+    },
+    {
+     "op": "count",
+     "id": "routes",
+     "at": [
+      "A-D-E",
+      "A-B-D-E",
+      "A-C-D-E",
+      "A-C-B-D-E",
+      "A-B-C-D-E"
+     ],
+     "mark": "white",
+     "auto": true,
+     "words": "一共 5 条路线"
+    },
+    {
+     "op": "plain",
+     "id": "routes",
+     "at": [
+      "A-D-E",
+      "A-B-D-E",
+      "A-C-D-E",
+      "A-C-B-D-E",
+      "A-B-C-D-E"
+     ],
+     "many": true
+    },
+    {
+     "op": "pick",
+     "id": "routes",
+     "among": [
+      "A-D-E",
+      "A-B-D-E",
+      "A-C-D-E",
+      "A-C-B-D-E",
+      "A-B-C-D-E"
+     ],
+     "keep": "min",
+     "auto": true,
+     "words": "最近的是"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "r",
+     "words": "A、C、B、D、E，7 米"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "这条要走 4 条路，比 A、D、E 多走两条，却近了 2 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "count",
+     "id": "g",
+     "at": [
+      "A-C",
+      "B-C",
+      "B-D",
+      "D-E"
+     ],
+     "mark": "white",
+     "auto": true,
+     "words": "要走 4 条路"
+    },
+    {
+     "op": "white",
+     "id": "routes",
+     "at": "A-D-E",
+     "words": "比 A、D、E 多走两条"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "routes",
+       "at": "A-D-E"
+      },
+      {
+       "id": "routes",
+       "at": "A-C-B-D-E"
+      }
+     ],
+     "expr": "{0} - {1}",
+     "words": "却近了 2 米"
+    }
+   ]
+  },
+  {
+   "section": "problem",
+   "say": "题目要的是每个村子各自最近多少米，E 只是其中一个。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "r"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A-C",
+      "B-C",
+      "B-D",
+      "D-E"
+     ],
+     "many": true
+    },
+    {
+     "op": "plain",
+     "id": "routes",
+     "at": "A-D-E"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "每个村子最近是多少米",
+     "words": "每个村子各自最近多少米"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "E",
+     "words": "E 只是其中一个"
+    }
+   ]
+  },
+  {
+   "section": "naive",
+   "say": "最先想到的办法，是把每条路线挨个走完再挑，这叫深度优先搜索。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "prob",
+     "at": "每个村子最近是多少米"
+    },
+    {
+     "op": "hide",
+     "id": "routes"
+    },
+    {
+     "op": "count",
+     "id": "g",
+     "paths": [
+      [
+       "A",
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "B",
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "C",
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "C",
+       "B",
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ]
+     ],
+     "auto": true,
+     "words": "把每条路线挨个走完"
+    }
+   ]
+  },
+  {
+   "section": "naive",
+   "say": "可村子一多，路线的条数涨得非常快。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "show",
+     "id": "grow",
+     "words": "路线的条数涨得非常快"
+    }
+   ]
+  },
+  {
+   "section": "naive",
+   "say": "每两个村子之间都有路的话，8 个村子就有 1957 条路线。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "set",
+     "id": "grow",
+     "at": "8 个村子",
+     "value": 1957,
+     "words": "8 个村子就有 1957 条路线"
+    }
+   ]
+  },
+  {
+   "section": "naive",
+   "say": "10 个村子就有 109601 条，而题目里村子能多到 1000 个。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "set",
+     "id": "grow",
+     "at": "10 个村子",
+     "value": 109601,
+     "words": "10 个村子就有 109601 条"
+    },
+    {
+     "op": "white",
+     "id": "prob",
+     "at": "1 ≤ n ≤ 1000",
+     "words": "村子能多到 1000 个"
+    }
+   ]
+  },
+  {
+   "section": "naive",
+   "say": "能不能不列路线，直接算出最短距离呢？",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "hide",
+     "id": "grow"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "我们给每个村子配一个数，意思是目前知道的、从 A 到它最近多少米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "hide",
+     "id": "prob"
+    },
+    {
+     "op": "show",
+     "id": "dist",
+     "words": "给每个村子配一个数"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "这一排数叫作 dist，第 1 格是 A，第 2 格是 B，按字母往后排。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "arrow",
+     "from": {
+      "id": "dist",
+      "at": 1
+     },
+     "to": {
+      "id": "g",
+      "at": "A"
+     },
+     "name": "a1",
+     "words": "第 1 格是 A"
+    },
+    {
+     "op": "arrow",
+     "from": {
+      "id": "dist",
+      "at": 2
+     },
+     "to": {
+      "id": "g",
+      "at": "B"
+     },
+     "name": "a2",
+     "words": "第 2 格是 B"
+    },
+    {
+     "op": "arrow",
+     "from": {
+      "id": "dist",
+      "at": 3
+     },
+     "to": {
+      "id": "g",
+      "at": "C"
+     },
+     "name": "a3",
+     "words": "按字母往后排"
+    },
+    {
+     "op": "arrow",
+     "from": {
+      "id": "dist",
+      "at": 4
+     },
+     "to": {
+      "id": "g",
+      "at": "D"
+     },
+     "name": "a4",
+     "words": "按字母往后排",
+     "auto": true
+    },
+    {
+     "op": "arrow",
+     "from": {
+      "id": "dist",
+      "at": 5
+     },
+     "to": {
+      "id": "g",
+      "at": "E"
+     },
+     "name": "a5",
+     "words": "按字母往后排",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "一开始只知道 A 到自己是 0 米，别的村子先记成无穷大。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "unarrow"
+    },
+    {
+     "op": "set",
+     "id": "dist",
+     "at": 1,
+     "value": 0,
+     "words": "A 到自己是 0 米"
+    },
+    {
+     "op": "set",
+     "id": "dist",
+     "at": 2,
+     "value": "∞",
+     "words": "别的村子先记成无穷大"
+    },
+    {
+     "op": "set",
+     "id": "dist",
+     "at": 3,
+     "value": "∞",
+     "words": "别的村子先记成无穷大",
+     "auto": true
+    },
+    {
+     "op": "set",
+     "id": "dist",
+     "at": 4,
+     "value": "∞",
+     "words": "别的村子先记成无穷大",
+     "auto": true
+    },
+    {
+     "op": "set",
+     "id": "dist",
+     "at": 5,
+     "value": "∞",
+     "words": "别的村子先记成无穷大",
+     "auto": true
+    }
+   ],
+   "label": "init"
+  },
+  {
+   "section": "derive",
+   "say": "第一轮，在还没定下来的村子里挑 dist 最小的，是 A 的 0 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "pick",
+     "id": "dist",
+     "among": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "keep": "min",
+     "auto": true,
+     "words": "在还没定下来的村子里挑 dist 最小的"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "A 到自己就是 0 米，不可能更近了，把 A 定下来。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "blink",
+     "id": "dist",
+     "at": 1,
+     "words": "不可能更近了"
+    },
+    [
+     {
+      "op": "green",
+      "id": "g",
+      "at": "A",
+      "means": "decided",
+      "words": "把 A 定下来"
+     },
+     {
+      "op": "green",
+      "id": "dist",
+      "at": 1,
+      "means": "decided"
+     }
+    ]
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "由 A 去 B 是 0 加 4 等于 4 米，比无穷大小，记下 4。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "relax",
+     "graph": "g",
+     "path": [
+      "A",
+      "B"
+     ],
+     "sources": [
+      {
+       "id": "dist",
+       "at": 1
+      },
+      {
+       "id": "g",
+       "at": "A-B"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "dist",
+      "at": 2
+     },
+     "words": "去 B 是 0 加 4 等于 4 米"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "到 C 是 0 加 1 等于 1 米，记下 1。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "relax",
+     "graph": "g",
+     "path": [
+      "A",
+      "C"
+     ],
+     "sources": [
+      {
+       "id": "dist",
+       "at": 1
+      },
+      {
+       "id": "g",
+       "at": "A-C"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "dist",
+      "at": 3
+     },
+     "words": "到 C 是 0 加 1 等于 1 米"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "到 D 是 0 加 6 等于 6 米，记下 6。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "relax",
+     "graph": "g",
+     "path": [
+      "A",
+      "D"
+     ],
+     "sources": [
+      {
+       "id": "dist",
+       "at": 1
+      },
+      {
+       "id": "g",
+       "at": "A-D"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "dist",
+      "at": 4
+     },
+     "words": "到 D 是 0 加 6 等于 6 米"
+    }
+   ],
+   "label": "r1"
+  },
+  {
+   "section": "derive",
+   "say": "第二轮，在没定下来的 B、C、D、E 里挑最小的，是 C 的 1 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "pick",
+     "id": "dist",
+     "among": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "keep": "min",
+     "auto": true,
+     "words": "在没定下来的 B、C、D、E 里挑最小的"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "C 能不能现在就定下来，要看别的路线里有没有比它近的。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "pink",
+     "id": "g",
+     "at": "C",
+     "words": "C 能不能现在就定下来"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "B"
+     ],
+     "mark": "white",
+     "name": "o1",
+     "words": "别的路线"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "D"
+     ],
+     "mark": "white",
+     "name": "o2",
+     "words": "别的路线",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "别的路线要么先走 4 米去 B，要么先走 6 米去 D，都比 1 米远了。",
+   "do": [
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "A-B",
+     "words": "先走 4 米去 B"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "A-D",
+     "words": "先走 6 米去 D"
+    },
+    {
+     "op": "blink",
+     "id": "dist",
+     "at": 3,
+     "words": "都比 1 米远了"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "路又至少 1 米长，再往后走只能更远，因此 A 到 C 最近就是 1 米。",
+   "do": [
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "B",
+      "C"
+     ],
+     "mark": "white",
+     "name": "o3",
+     "words": "再往后走只能更远"
+    },
+    {
+     "op": "blink",
+     "id": "dist",
+     "at": 3,
+     "words": "A 到 C 最近就是 1 米"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "把 C 定下来，再从 C 出发看它的邻居，A 已经定下来了，跳过它。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "o1"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "o2"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "o3"
+    },
+    [
+     {
+      "op": "green",
+      "id": "g",
+      "at": "C",
+      "means": "decided",
+      "words": "把 C 定下来"
+     },
+     {
+      "op": "green",
+      "id": "dist",
+      "at": 3,
+      "means": "decided"
+     }
+    ],
+    {
+     "op": "white",
+     "id": "g",
+     "at": [
+      "A-C",
+      "B-C",
+      "C-D"
+     ],
+     "many": true,
+     "words": "看它的邻居"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "A",
+     "words": "A 已经定下来了"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "去 B 是 1 加 2 等于 3 米，比记的 4 米近，把 B 改成 3。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A-C",
+      "B-C",
+      "C-D"
+     ],
+     "many": true
+    },
+    {
+     "op": "relax",
+     "graph": "g",
+     "path": [
+      "A",
+      "C",
+      "B"
+     ],
+     "sources": [
+      {
+       "id": "dist",
+       "at": 3
+      },
+      {
+       "id": "g",
+       "at": "B-C"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "dist",
+      "at": 2
+     },
+     "words": "去 B 是 1 加 2 等于 3 米"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "去 D 是 1 加 7 等于 8 米，比记的 6 米远，D 不改。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "relax",
+     "graph": "g",
+     "path": [
+      "A",
+      "C",
+      "D"
+     ],
+     "sources": [
+      {
+       "id": "dist",
+       "at": 3
+      },
+      {
+       "id": "g",
+       "at": "C-D"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "dist",
+      "at": 4
+     },
+     "words": "去 D 是 1 加 7 等于 8 米"
+    }
+   ],
+   "label": "r2"
+  },
+  {
+   "section": "derive",
+   "say": "第三轮，在 B、D、E 里挑最小的，是 B 的 3 米，把 B 定下来。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "pick",
+     "id": "dist",
+     "among": [
+      2,
+      4,
+      5
+     ],
+     "keep": "min",
+     "auto": true,
+     "words": "在 B、D、E 里挑最小的"
+    },
+    [
+     {
+      "op": "green",
+      "id": "g",
+      "at": "B",
+      "means": "decided",
+      "words": "把 B 定下来"
+     },
+     {
+      "op": "green",
+      "id": "dist",
+      "at": 2,
+      "means": "decided"
+     }
+    ]
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "B 的邻居里，A 和 C 都定下来了，只用看 D。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": [
+      "A-B",
+      "B-C",
+      "B-D"
+     ],
+     "many": true,
+     "words": "B 的邻居"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "A",
+     "words": "A 和 C 都定下来了"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "C",
+     "words": "A 和 C 都定下来了",
+     "auto": true
+    },
+    {
+     "op": "pink",
+     "id": "g",
+     "at": "D",
+     "words": "只用看 D"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "去 D 是 3 加 1 等于 4 米，比 6 米近，D 改成 4。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A-B",
+      "B-C",
+      "B-D"
+     ],
+     "many": true
+    },
+    {
+     "op": "relax",
+     "graph": "g",
+     "path": [
+      "A",
+      "C",
+      "B",
+      "D"
+     ],
+     "sources": [
+      {
+       "id": "dist",
+       "at": 2
+      },
+      {
+       "id": "g",
+       "at": "B-D"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "dist",
+      "at": 4
+     },
+     "words": "去 D 是 3 加 1 等于 4 米"
+    }
+   ],
+   "label": "r3"
+  },
+  {
+   "section": "derive",
+   "say": "第四轮，在 D 和 E 里挑，D 的 4 米最小，把 D 定下来。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "pick",
+     "id": "dist",
+     "among": [
+      4,
+      5
+     ],
+     "keep": "min",
+     "auto": true,
+     "words": "在 D 和 E 里挑"
+    },
+    [
+     {
+      "op": "green",
+      "id": "g",
+      "at": "D",
+      "means": "decided",
+      "words": "把 D 定下来"
+     },
+     {
+      "op": "green",
+      "id": "dist",
+      "at": 4,
+      "means": "decided"
+     }
+    ]
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "D 的邻居里只有 E 还没定，去 E 是 4 加 3 等于 7 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": "D-E",
+     "words": "只有 E 还没定"
+    },
+    {
+     "op": "relax",
+     "graph": "g",
+     "path": [
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+     ],
+     "sources": [
+      {
+       "id": "dist",
+       "at": 4
+      },
+      {
+       "id": "g",
+       "at": "D-E"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "dist",
+      "at": 5
+     },
+     "words": "去 E 是 4 加 3 等于 7 米"
+    }
+   ],
+   "label": "r4"
+  },
+  {
+   "section": "derive",
+   "say": "第五轮只剩 E，把 E 定下来，它的邻居都已经定下来了。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": "D-E"
+    },
+    {
+     "op": "pick",
+     "id": "dist",
+     "among": [
+      5
+     ],
+     "keep": "min",
+     "auto": true,
+     "words": "第五轮只剩 E"
+    },
+    [
+     {
+      "op": "green",
+      "id": "g",
+      "at": "E",
+      "means": "decided",
+      "words": "把 E 定下来"
+     },
+     {
+      "op": "green",
+      "id": "dist",
+      "at": 5,
+      "means": "decided"
+     }
+    ],
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "D",
+     "words": "它的邻居都已经定下来了"
+    }
+   ]
+  },
+  {
+   "section": "derive",
+   "say": "5 个村子都定下来了，dist 里的 0、3、1、4、7 就是要求的结果。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "scan",
+     "id": "dist",
+     "from": 1,
+     "to": 5,
+     "auto": true,
+     "words": "dist 里的 0、3、1、4、7"
+    }
+   ],
+   "label": "final"
+  },
+  {
+   "section": "derive",
+   "say": "到 E 是 7 米，和开头一条一条算的结果相同。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "blink",
+     "id": "dist",
+     "at": 5,
+     "words": "到 E 是 7 米"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "best",
+     "words": "和开头一条一条算的结果相同"
+    }
+   ]
+  },
+  {
+   "section": "mistake",
+   "say": "有的朋友会想，路越少走得越近，先走路最少的那条就行。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "best"
+    },
+    {
+     "op": "show",
+     "id": "bad",
+     "words": "路越少走得越近"
+    }
+   ]
+  },
+  {
+   "section": "mistake",
+   "say": "照这个想法，A 到 E 会走 A、D、E，只要 2 条路。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "name": "f",
+     "words": "A、D、E"
+    },
+    {
+     "op": "count",
+     "id": "g",
+     "at": [
+      "A-D",
+      "D-E"
+     ],
+     "var": {
+      "id": "bad",
+      "at": "几条路"
+     },
+     "mark": "white",
+     "words": "只要 2 条路"
+    }
+   ]
+  },
+  {
+   "section": "mistake",
+   "say": "可这条要 9 米，真正最近的是 7 米，多走了 2 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "g",
+       "at": "A-D"
+      },
+      {
+       "id": "g",
+       "at": "D-E"
+      }
+     ],
+     "expr": "{0} + {1}",
+     "into": {
+      "id": "bad",
+      "at": "米数"
+     },
+     "words": "这条要 9 米",
+     "auto": true
+    },
+    {
+     "op": "move",
+     "id": "bad",
+     "at": "最近",
+     "from": {
+      "id": "dist",
+      "at": 5
+     },
+     "words": "真正最近的是 7 米"
+    },
+    {
+     "op": "compute",
+     "sources": [
+      {
+       "id": "bad",
+       "at": "米数"
+      },
+      {
+       "id": "bad",
+       "at": "最近"
+      }
+     ],
+     "expr": "{0} - {1}",
+     "words": "多走了 2 米"
+    }
+   ],
+   "label": "fewest"
+  },
+  {
+   "section": "mistake",
+   "say": "错在把走了几条路当成了走了多少米，路少不一定近。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "white",
+     "id": "bad",
+     "at": "几条路",
+     "words": "走了几条路"
+    },
+    {
+     "op": "white",
+     "id": "bad",
+     "at": "米数",
+     "words": "走了多少米"
+    },
+    {
+     "op": "blink",
+     "id": "bad",
+     "at": "最近",
+     "words": "路少不一定近"
+    }
+   ]
+  },
+  {
+   "section": "mistake",
+   "say": "所以每一轮比的是 dist 里的米数，不是路的条数。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "f"
+    },
+    {
+     "op": "plain",
+     "id": "bad",
+     "at": [
+      "几条路",
+      "米数"
+     ],
+     "many": true
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A-D",
+      "D-E"
+     ],
+     "many": true
+    },
+    {
+     "op": "white",
+     "id": "dist",
+     "at": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "many": true,
+     "words": "dist 里的米数"
+    },
+    {
+     "op": "dim",
+     "id": "bad",
+     "at": "几条路",
+     "means": "unused",
+     "words": "不是路的条数"
+    }
+   ]
+  },
+  {
+   "section": "rule",
+   "say": "把每一轮做的事写成一条式子。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "hide",
+     "id": "bad"
+    },
+    {
+     "op": "plain",
+     "id": "dist",
+     "at": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "many": true
+    },
+    {
+     "op": "show",
+     "id": "eq",
+     "words": "写成一条式子"
+    }
+   ]
+  },
+  {
+   "section": "rule",
+   "say": "u 是这一轮刚定下来的村子，v 是它还没定下来的邻居。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "B",
+     "words": "u 是这一轮刚定下来的村子"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "D",
+     "words": "v 是它还没定下来的邻居"
+    }
+   ]
+  },
+  {
+   "section": "rule",
+   "say": "w 是u 到 v 那条路有几米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": "B-D",
+     "words": "u 到 v 那条路有几米"
+    }
+   ]
+  },
+  {
+   "section": "rule",
+   "say": "dist[v] 等于原来的 dist[v] 和 dist[u] 加 w 里小的那个。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": "B-D"
+    },
+    {
+     "op": "write",
+     "id": "eq",
+     "parts": [
+      "min(",
+      "dist[v]",
+      ", ",
+      "dist[u] + w",
+      ")"
+     ],
+     "words": "原来的 dist[v] 和 dist[u] 加 w 里小的那个"
+    }
+   ]
+  },
+  {
+   "section": "rule",
+   "say": "前一项是 v 原来记的米数，后一项是先到 u 再走这条路。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "pink",
+     "id": "eq",
+     "at": 3,
+     "words": "前一项是 v 原来记的米数"
+    },
+    {
+     "op": "plain",
+     "id": "eq",
+     "at": 3
+    },
+    {
+     "op": "pink",
+     "id": "eq",
+     "at": 5,
+     "words": "后一项是先到 u 再走这条路"
+    }
+   ]
+  },
+  {
+   "section": "rule",
+   "say": "这个办法叫 Dijkstra 算法，每一轮定下一个村子，直到走得到的都定下来。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "count",
+     "id": "g",
+     "at": [
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+     ],
+     "mark": "green",
+     "auto": true,
+     "words": "每一轮定下一个村子"
+    }
+   ]
+  },
+  {
+   "section": "rule",
+   "say": "它能对，靠的是路长都不小于 1 米，挑出来的最小值不会再被绕得更近。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": [
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true,
+     "words": "路长都不小于 1 米"
+    },
+    {
+     "op": "draw",
+     "id": "g",
+     "path": [
+      "A",
+      "B",
+      "C"
+     ],
+     "mark": "white",
+     "name": "o",
+     "words": "不会再被绕得更近"
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "下面写代码，村子至多 1000 个，数组就开 1010 个。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "hide",
+     "id": "eq"
+    },
+    {
+     "op": "erase",
+     "id": "g",
+     "name": "o"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true
+    },
+    {
+     "op": "place",
+     "id": "dist",
+     "slot": "main",
+     "words": "下面写代码"
+    },
+    {
+     "op": "show",
+     "id": "code",
+     "words": "数组就开 1010 个"
+    },
+    {
+     "op": "code",
+     "id": "code",
+     "text": "#include <iostream>\nusing namespace std;\n\nconst int INF = 1000000000;\nint g[1010][1010];\nint dist[1010];\nint done[1010];\nint n, m;\n\nint main() {\n  return 0;\n}"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "g 存每两个村子间那条路的米数，0 表示没有路，因为路至少 1 米。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      5,
+      5
+     ],
+     "words": "g 存每两个村子间那条路的米数"
+    },
+    {
+     "op": "white",
+     "id": "g",
+     "at": [
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true,
+     "words": "0 表示没有路"
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "读入每条路，来回都能走，g 里正反两格都存一份。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "g",
+     "at": [
+      "A-B",
+      "A-C",
+      "A-D",
+      "B-C",
+      "B-D",
+      "C-D",
+      "D-E"
+     ],
+     "many": true
+    },
+    {
+     "op": "code",
+     "id": "code",
+     "text": "#include <iostream>\nusing namespace std;\n\nconst int INF = 1000000000;\nint g[1010][1010];\nint dist[1010];\nint done[1010];\nint n, m;\n\nint main() {\n  cin >> n >> m;\n  for (int i = 1; i <= m; i++) {\n    int u, v, w;\n    cin >> u >> v >> w;\n    g[u][v] = w;\n    g[v][u] = w;\n  }\n  return 0;\n}",
+     "words": "读入每条路"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      11,
+      17
+     ]
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      15,
+      16
+     ],
+     "words": "g 里正反两格都存一份"
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "dist 全部先填上很大的数，当作还没算出，1 号村子 A 记成 0。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "code",
+     "id": "code",
+     "text": "#include <iostream>\nusing namespace std;\n\nconst int INF = 1000000000;\nint g[1010][1010];\nint dist[1010];\nint done[1010];\nint n, m;\n\nint main() {\n  cin >> n >> m;\n  for (int i = 1; i <= m; i++) {\n    int u, v, w;\n    cin >> u >> v >> w;\n    g[u][v] = w;\n    g[v][u] = w;\n  }\n  for (int i = 1; i <= n; i++) {\n    dist[i] = INF;\n  }\n  dist[1] = 0;\n  return 0;\n}",
+     "words": "dist 全部先填上很大的数"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      18,
+      21
+     ]
+    },
+    {
+     "op": "white",
+     "id": "dist",
+     "at": 1,
+     "words": "1 号村子 A 记成 0"
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "done 记每个村子定下来没有，1 表示定了，开始时全是 0。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "plain",
+     "id": "dist",
+     "at": 1
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      7,
+      7
+     ],
+     "words": "done 记每个村子定下来没有"
+    },
+    {
+     "op": "blink",
+     "id": "g",
+     "at": "A",
+     "words": "1 表示定了"
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "每一轮先扫一遍，在没定下来、距离已知的村子里找最小的 u。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "code",
+     "id": "code",
+     "text": "#include <iostream>\nusing namespace std;\n\nconst int INF = 1000000000;\nint g[1010][1010];\nint dist[1010];\nint done[1010];\nint n, m;\n\nint main() {\n  cin >> n >> m;\n  for (int i = 1; i <= m; i++) {\n    int u, v, w;\n    cin >> u >> v >> w;\n    g[u][v] = w;\n    g[v][u] = w;\n  }\n  for (int i = 1; i <= n; i++) {\n    dist[i] = INF;\n  }\n  dist[1] = 0;\n  for (int k = 1; k <= n; k++) {\n    int u = 0;\n    for (int i = 1; i <= n; i++) {\n      if (done[i] == 0 && dist[i] < INF) {\n        if (u == 0 || dist[i] < dist[u]) {\n          u = i;\n        }\n      }\n    }\n  }\n  return 0;\n}",
+     "words": "在没定下来、距离已知的村子里找最小的 u"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      23,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "一个都找不到，剩下的村子就都走不到，提前结束。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "code",
+     "id": "code",
+     "text": "#include <iostream>\nusing namespace std;\n\nconst int INF = 1000000000;\nint g[1010][1010];\nint dist[1010];\nint done[1010];\nint n, m;\n\nint main() {\n  cin >> n >> m;\n  for (int i = 1; i <= m; i++) {\n    int u, v, w;\n    cin >> u >> v >> w;\n    g[u][v] = w;\n    g[v][u] = w;\n  }\n  for (int i = 1; i <= n; i++) {\n    dist[i] = INF;\n  }\n  dist[1] = 0;\n  for (int k = 1; k <= n; k++) {\n    int u = 0;\n    for (int i = 1; i <= n; i++) {\n      if (done[i] == 0 && dist[i] < INF) {\n        if (u == 0 || dist[i] < dist[u]) {\n          u = i;\n        }\n      }\n    }\n    if (u == 0) {\n      break;\n    }\n  }\n  return 0;\n}",
+     "words": "一个都找不到"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      31,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "把 u 定下来，再用它更新每一个还没定下来的邻居 v。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "code",
+     "id": "code",
+     "text": "#include <iostream>\nusing namespace std;\n\nconst int INF = 1000000000;\nint g[1010][1010];\nint dist[1010];\nint done[1010];\nint n, m;\n\nint main() {\n  cin >> n >> m;\n  for (int i = 1; i <= m; i++) {\n    int u, v, w;\n    cin >> u >> v >> w;\n    g[u][v] = w;\n    g[v][u] = w;\n  }\n  for (int i = 1; i <= n; i++) {\n    dist[i] = INF;\n  }\n  dist[1] = 0;\n  for (int k = 1; k <= n; k++) {\n    int u = 0;\n    for (int i = 1; i <= n; i++) {\n      if (done[i] == 0 && dist[i] < INF) {\n        if (u == 0 || dist[i] < dist[u]) {\n          u = i;\n        }\n      }\n    }\n    if (u == 0) {\n      break;\n    }\n    done[u] = 1;\n    for (int v = 1; v <= n; v++) {\n      if (g[u][v] > 0 && done[v] == 0 && dist[u] + g[u][v] < dist[v]) {\n        dist[v] = dist[u] + g[u][v];\n      }\n    }\n  }\n  return 0;\n}",
+     "words": "把 u 定下来"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      34,
+      34
+     ]
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      35,
+      39
+     ],
+     "words": "用它更新每一个还没定下来的邻居 v"
+    }
+   ]
+  },
+  {
+   "section": "code",
+   "say": "最后依次输出 dist，还是很大的数就输出 -1。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "code",
+     "id": "code",
+     "text": "#include <iostream>\nusing namespace std;\n\nconst int INF = 1000000000;\nint g[1010][1010];\nint dist[1010];\nint done[1010];\nint n, m;\n\nint main() {\n  cin >> n >> m;\n  for (int i = 1; i <= m; i++) {\n    int u, v, w;\n    cin >> u >> v >> w;\n    g[u][v] = w;\n    g[v][u] = w;\n  }\n  for (int i = 1; i <= n; i++) {\n    dist[i] = INF;\n  }\n  dist[1] = 0;\n  for (int k = 1; k <= n; k++) {\n    int u = 0;\n    for (int i = 1; i <= n; i++) {\n      if (done[i] == 0 && dist[i] < INF) {\n        if (u == 0 || dist[i] < dist[u]) {\n          u = i;\n        }\n      }\n    }\n    if (u == 0) {\n      break;\n    }\n    done[u] = 1;\n    for (int v = 1; v <= n; v++) {\n      if (g[u][v] > 0 && done[v] == 0 && dist[u] + g[u][v] < dist[v]) {\n        dist[v] = dist[u] + g[u][v];\n      }\n    }\n  }\n  for (int i = 1; i <= n; i++) {\n    if (dist[i] == INF) {\n      cout << -1 << \" \";\n    } else {\n      cout << dist[i] << \" \";\n    }\n  }\n  cout << endl;\n  return 0;\n}",
+     "words": "最后依次输出 dist"
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      41,
+      47
+     ]
+    },
+    {
+     "op": "lines",
+     "id": "code",
+     "lines": [
+      42,
+      43
+     ],
+     "words": "还是很大的数就输出 -1"
+    }
+   ]
+  },
+  {
+   "section": "test",
+   "say": "拿这张小地图试一下，A 到 E 就是 1 到 5 号村子。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "hide",
+     "id": "code"
+    },
+    {
+     "op": "hide",
+     "id": "dist"
+    },
+    {
+     "op": "show",
+     "id": "term",
+     "words": "拿这张小地图试一下"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "5 7",
+     "kind": "in",
+     "words": "拿这张小地图试一下"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "1 2 4",
+     "kind": "in",
+     "words": "拿这张小地图试一下",
+     "auto": true
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "1 3 1",
+     "kind": "in",
+     "words": "拿这张小地图试一下",
+     "auto": true
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "1 4 6",
+     "kind": "in",
+     "words": "拿这张小地图试一下",
+     "auto": true
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "2 3 2",
+     "kind": "in",
+     "words": "拿这张小地图试一下",
+     "auto": true
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "2 4 1",
+     "kind": "in",
+     "words": "拿这张小地图试一下",
+     "auto": true
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "3 4 7",
+     "kind": "in",
+     "words": "拿这张小地图试一下",
+     "auto": true
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "4 5 3",
+     "kind": "in",
+     "words": "拿这张小地图试一下",
+     "auto": true
+    },
+    {
+     "op": "count",
+     "id": "g",
+     "at": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "mark": "white",
+     "auto": true,
+     "words": "A 到 E 就是 1 到 5 号村子"
+    }
+   ]
+  },
+  {
+   "section": "test",
+   "say": "输出 0 3 1 4 7，和推导的结果相同。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "hide",
+     "id": "g"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "0 3 1 4 7",
+     "kind": "out"
+    }
+   ]
+  },
+  {
+   "section": "test",
+   "say": "再试一组走不到的，3 个村子，只有 1 号和 2 号之间有路。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "3 1",
+     "kind": "in",
+     "words": "再试一组走不到的"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "1 2 5",
+     "kind": "in",
+     "words": "只有 1 号和 2 号之间有路"
+    }
+   ]
+  },
+  {
+   "section": "test",
+   "say": "输出 0 5 -1，3 号村子走不到，所以是 -1。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "0 5 -1",
+     "kind": "out"
+    }
+   ]
+  },
+  {
+   "section": "test",
+   "say": "最后试只有 1 个村子的情况，输出 0。",
+   "do": [
+    {
+     "op": "clearPink"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "1 0",
+     "kind": "in",
+     "words": "只有 1 个村子的情况"
+    },
+    {
+     "op": "print",
+     "id": "term",
+     "text": "0",
+     "kind": "out",
+     "words": "输出 0"
+    }
+   ]
+  }
+ ]
+}

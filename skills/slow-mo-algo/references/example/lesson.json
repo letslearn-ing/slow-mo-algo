@@ -1,0 +1,187 @@
+{
+ "format": "slow-mo-algo/2",
+ "title": "爬楼梯",
+ "lang": "zh",
+ "codeLang": "cpp",
+ "problem": "楼梯一共有 n 级，每次可以爬 1 级或者 2 级，问爬到楼顶一共有多少种不同的方法。输入整数 n（1 ≤ n ≤ 45），输出方法数。样例输入 4，样例输出 5。",
+ "components": {
+  "prob": {
+   "type": "card",
+   "slot": "top",
+   "title": "爬楼梯",
+   "text": "楼梯一共有 n 级，每次可以爬 1 级或者 2 级，爬到楼顶一共有多少种不同的方法？\n输入：整数 n（1 ≤ n ≤ 45）　输出：方法数　样例：输入 4，输出 5"
+  },
+  "stairs": {
+   "type": "array",
+   "values": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "base": 1,
+   "showIndex": false,
+   "label": "4 级楼梯"
+  },
+  "ways": {
+   "type": "list",
+   "rows": [],
+   "label": "爬法（每次爬几级）"
+  },
+  "tally": {
+   "type": "vars",
+   "slot": "side",
+   "items": [
+    [
+     "最后爬 1 级",
+     ""
+    ],
+    [
+     "最后爬 2 级",
+     ""
+    ],
+    [
+     "一共",
+     ""
+    ]
+   ]
+  },
+  "big": {
+   "type": "vars",
+   "slot": "side",
+   "items": [
+    [
+     "n",
+     45
+    ],
+    [
+     "爬法",
+     1836311903
+    ]
+   ]
+  },
+  "f": {
+   "type": "array",
+   "values": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "base": 1,
+   "label": "f[i]"
+  },
+  "bad": {
+   "type": "code",
+   "slot": "side",
+   "label": "只写好 f[1]"
+  },
+  "badcalc": {
+   "type": "formula",
+   "slot": "side",
+   "parts": [
+    "f[2]",
+    " = ",
+    "f[1]",
+    " + ",
+    "f[0]"
+   ]
+  },
+  "eq": {
+   "type": "formula",
+   "parts": [
+    "f[i]"
+   ]
+  },
+  "code": {
+   "type": "code",
+   "slot": "side"
+  },
+  "term": {
+   "type": "term",
+   "slot": "main"
+  }
+ },
+ "verify": {
+  "solution": "solution.cpp",
+  "tests": [
+   {
+    "in": "4\n",
+    "out": "5\n"
+   },
+   {
+    "in": "1\n",
+    "out": "1\n"
+   },
+   {
+    "in": "2\n",
+    "out": "2\n"
+   },
+   {
+    "in": "45\n",
+    "out": "1836311903\n"
+   }
+  ],
+  "stress": {
+   "gen": "gen.py",
+   "brute": "brute.py",
+   "rounds": 200
+  },
+  "trace": {
+   "program": "trace.py"
+  }
+ },
+ "steps": [
+  {"section": "problem", "say": "楼梯一共有 n 级，每次可以爬 1 级或者 2 级。", "do": [{"op": "show", "id": "prob"}, {"op": "white", "id": "prob", "at": "楼梯一共有 n 级", "words": "楼梯一共有 n 级"}, {"op": "white", "id": "prob", "at": "每次可以爬 1 级或者 2 级", "words": "每次可以爬 1 级或者 2 级"}]},
+  {"section": "problem", "say": "问爬到楼顶，一共有多少种不同的方法。", "do": [{"op": "plain", "id": "prob", "at": "楼梯一共有 n 级"}, {"op": "plain", "id": "prob", "at": "每次可以爬 1 级或者 2 级"}, {"op": "white", "id": "prob", "at": "爬到楼顶一共有多少种不同的方法", "words": "一共有多少种不同的方法"}]},
+  {"section": "problem", "say": "先拿一个小例子来想，假设楼梯只有 4 级。", "do": [{"op": "plain", "id": "prob", "at": "爬到楼顶一共有多少种不同的方法"}, {"op": "show", "id": "stairs"}]},
+  {"section": "problem", "say": "第一种爬法最好想，每次都爬 1 级，爬 4 次就到顶了。", "do": [{"op": "show", "id": "tally"}, {"op": "show", "id": "ways"}, [{"op": "append", "id": "ways", "row": "1", "value": 1, "words": "每次都爬 1 级，爬 4 次就到顶了"}, {"op": "pointer", "id": "stairs", "at": 1, "name": "我们"}], [{"op": "append", "id": "ways", "row": "1", "value": 1, "words": "每次都爬 1 级，爬 4 次就到顶了", "auto": true}, {"op": "pointer", "id": "stairs", "at": 2, "name": "我们"}], [{"op": "append", "id": "ways", "row": "1", "value": 1, "words": "每次都爬 1 级，爬 4 次就到顶了", "auto": true}, {"op": "pointer", "id": "stairs", "at": 3, "name": "我们"}], [{"op": "append", "id": "ways", "row": "1", "value": 1, "words": "每次都爬 1 级，爬 4 次就到顶了", "auto": true}, {"op": "pointer", "id": "stairs", "at": 4, "name": "我们"}], {"op": "pointer", "id": "stairs", "name": "我们", "words": "每次都爬 1 级，爬 4 次就到顶了", "auto": true}]},
+  {"section": "problem", "say": "也可以先爬两次 1 级，最后爬一次 2 级。", "do": [[{"op": "append", "id": "ways", "row": "2", "value": 1, "words": "先爬两次 1 级，最后爬一次 2 级"}, {"op": "pointer", "id": "stairs", "at": 1, "name": "我们"}], [{"op": "append", "id": "ways", "row": "2", "value": 1, "words": "先爬两次 1 级，最后爬一次 2 级", "auto": true}, {"op": "pointer", "id": "stairs", "at": 2, "name": "我们"}], [{"op": "append", "id": "ways", "row": "2", "value": 2, "words": "先爬两次 1 级，最后爬一次 2 级", "auto": true}, {"op": "pointer", "id": "stairs", "at": 4, "name": "我们"}], {"op": "pointer", "id": "stairs", "name": "我们", "words": "先爬两次 1 级，最后爬一次 2 级", "auto": true}]},
+  {"section": "problem", "say": "把这个 2 挪到中间，就是 1、2、1。", "do": [[{"op": "append", "id": "ways", "row": "3", "value": 1, "words": "就是 1、2、1"}, {"op": "pointer", "id": "stairs", "at": 1, "name": "我们"}], [{"op": "append", "id": "ways", "row": "3", "value": 2, "words": "就是 1、2、1", "auto": true}, {"op": "pointer", "id": "stairs", "at": 3, "name": "我们"}], [{"op": "append", "id": "ways", "row": "3", "value": 1, "words": "就是 1、2、1", "auto": true}, {"op": "pointer", "id": "stairs", "at": 4, "name": "我们"}], {"op": "pointer", "id": "stairs", "name": "我们", "words": "就是 1、2、1", "auto": true}]},
+  {"section": "problem", "say": "再挪到最前面，就是 2、1、1。", "do": [[{"op": "append", "id": "ways", "row": "4", "value": 2, "words": "就是 2、1、1"}, {"op": "pointer", "id": "stairs", "at": 2, "name": "我们"}], [{"op": "append", "id": "ways", "row": "4", "value": 1, "words": "就是 2、1、1", "auto": true}, {"op": "pointer", "id": "stairs", "at": 3, "name": "我们"}], [{"op": "append", "id": "ways", "row": "4", "value": 1, "words": "就是 2、1、1", "auto": true}, {"op": "pointer", "id": "stairs", "at": 4, "name": "我们"}], {"op": "pointer", "id": "stairs", "name": "我们", "words": "就是 2、1、1", "auto": true}]},
+  {"section": "problem", "say": "还可以两次都爬 2 级。", "do": [[{"op": "append", "id": "ways", "row": "5", "value": 2, "words": "两次都爬 2 级"}, {"op": "pointer", "id": "stairs", "at": 2, "name": "我们"}], [{"op": "append", "id": "ways", "row": "5", "value": 2, "words": "两次都爬 2 级", "auto": true}, {"op": "pointer", "id": "stairs", "at": 4, "name": "我们"}], {"op": "pointer", "id": "stairs", "name": "我们", "words": "两次都爬 2 级", "auto": true}]},
+  {"section": "problem", "say": "再也找不出别的了，所以 4 级楼梯一共有 5 种爬法。", "do": [{"op": "count", "id": "ways", "at": ["1", "2", "3", "4", "5"], "var": {"id": "tally", "at": "一共"}, "words": "一共有 5 种爬法", "auto": true}], "label": "all"},
+  {"section": "naive", "say": "最先想到的办法，是把每一种爬法都列出来再数，这叫深度优先搜索。", "do": [{"op": "plain", "id": "ways", "at": ["1", "2", "3", "4", "5"], "many": true}]},
+  {"section": "naive", "say": "可是题目里的 n 最大是 45。", "do": [{"op": "show", "id": "big"}, {"op": "pink", "id": "big", "at": "n"}]},
+  {"section": "naive", "say": "45 级楼梯的爬法有 1836311903 种，也就是 18 亿多种。", "do": [{"op": "plain", "id": "big", "at": "n"}, {"op": "pink", "id": "big", "at": "爬法"}], "label": "big"},
+  {"section": "naive", "say": "一种一种地列，要列 18 亿多次，太慢了。", "do": [{"op": "blink", "id": "big", "at": "爬法"}]},
+  {"section": "naive", "say": "那能不能不列出来，直接把种数算出来呢？", "do": [{"op": "clearPink"}, {"op": "hide", "id": "big"}]},
+  {"section": "derive", "say": "这次不数整条爬法，只盯着每种爬法的最后一步。", "do": [{"op": "white", "id": "ways", "at": [["1", 3], ["2", 2], ["3", 2], ["4", 2], ["5", 1]]}]},
+  {"section": "derive", "say": "最后一步要么爬 1 级，要么爬 2 级，只有这两种情况。", "do": [{"op": "blink", "id": "ways", "at": [["1", 3], ["2", 2]]}]},
+  {"section": "derive", "say": "最后一步爬 1 级的有这 3 种。", "do": [[{"op": "dim", "id": "ways", "at": [["2", 0], ["2", 1], ["2", 2], ["5", 0], ["5", 1]], "means": "aside", "words": "最后一步爬 1 级的"}, {"op": "set", "id": "tally", "at": "一共", "value": ""}], {"op": "count", "id": "ways", "at": [["1", 3], ["3", 2], ["4", 2]], "var": {"id": "tally", "at": "最后爬 1 级"}, "words": "有这 3 种"}], "label": "last1"},
+  {"section": "derive", "say": "去掉最后这 1 级，前面正好是爬完 3 级的 3 种爬法。", "do": [{"op": "dim", "id": "ways", "at": [["1", 3], ["3", 2], ["4", 2]], "means": "aside", "words": "去掉最后这 1 级"}, {"op": "white", "id": "stairs", "at": 3, "words": "前面正好是爬完 3 级的 3 种爬法"}, {"op": "blink", "id": "stairs", "at": 3, "words": "前面正好是爬完 3 级的 3 种爬法", "auto": true}]},
+  {"section": "derive", "say": "最后一步爬 2 级的有 2 种，前面正好是爬完 2 级的 2 种爬法。", "do": [{"op": "plain", "id": "stairs", "at": 3}, {"op": "plain", "id": "ways", "at": [["2", 0], ["2", 1], ["2", 2], ["5", 0], ["5", 1]]}, {"op": "dim", "id": "ways", "at": [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["3", 0], ["3", 1], ["3", 2], ["4", 0], ["4", 1], ["4", 2]], "means": "aside", "words": "最后一步爬 2 级的有 2 种"}, {"op": "count", "id": "ways", "at": [["2", 2], ["5", 1]], "var": {"id": "tally", "at": "最后爬 2 级"}, "words": "最后一步爬 2 级的有 2 种", "auto": true}, {"op": "white", "id": "stairs", "at": 2, "words": "前面正好是爬完 2 级的 2 种爬法"}], "label": "last2"},
+  {"section": "derive", "say": "3 加 2 等于 5，和我们一种一种数的结果相同。", "do": [{"op": "plain", "id": "stairs", "at": 2}, {"op": "compute", "sources": [{"id": "tally", "at": "最后爬 1 级"}, {"id": "tally", "at": "最后爬 2 级"}], "expr": "{0} + {1}", "into": {"id": "tally", "at": "一共"}, "words": "3 加 2 等于 5"}, {"op": "blink", "id": "tally", "at": "一共", "words": "和我们一种一种数的结果相同"}], "label": "sum"},
+  {"section": "derive", "say": "这样一来，要算 4 级，只要知道 3 级和 2 级各有几种就行了。", "do": [{"op": "plain", "id": "ways", "at": [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["3", 0], ["3", 1], ["3", 2], ["4", 0], ["4", 1], ["4", 2], ["2", 0], ["2", 1], ["2", 2], ["5", 0], ["5", 1], ["1", 3], ["3", 2], ["4", 2]]}, {"op": "white", "id": "stairs", "at": [2, 3], "many": true}]},
+  {"section": "derive", "say": "我们用一个数组 f 把每一级的种数记下来。", "do": [{"op": "hide", "id": "ways"}, {"op": "hide", "id": "tally"}, {"op": "plain", "id": "stairs", "at": [2, 3], "many": true}, {"op": "show", "id": "f"}]},
+  {"section": "derive", "say": "f[i] 表示爬到第 i 级一共有多少种方法。", "do": [{"op": "arrow", "from": {"id": "stairs", "at": 3}, "to": {"id": "f", "at": 3}, "name": "fi"}]},
+  {"section": "derive", "say": "下标从 1 开始，f[1] 就是第 1 级，和我们平时数楼梯一样。", "do": [{"op": "unarrow", "name": "fi"}, {"op": "pink", "id": "f", "at": 1, "words": "f[1]"}, {"op": "arrow", "from": {"id": "stairs", "at": 1}, "to": {"id": "f", "at": 1}, "name": "f1", "words": "就是第 1 级"}]},
+  {"section": "derive", "say": "爬到第 1 级只有一种办法，就是爬 1 级，所以 f[1] 是 1。", "do": [{"op": "unarrow", "name": "f1"}, {"op": "pointer", "id": "stairs", "at": 1, "name": "我们", "words": "就是爬 1 级"}, {"op": "set", "id": "f", "at": 1, "value": 1, "words": "f[1] 是 1"}, {"op": "pointer", "id": "stairs", "name": "我们", "words": "f[1] 是 1", "auto": true}], "label": "f1"},
+  {"section": "derive", "say": "爬到第 2 级，可以爬两次 1 级，也可以一次爬 2 级。", "do": [{"op": "plain", "id": "f", "at": 1}, {"op": "pink", "id": "f", "at": 2, "words": "爬到第 2 级"}, {"op": "pointer", "id": "stairs", "at": 1, "name": "我们", "words": "爬两次 1 级"}, {"op": "pointer", "id": "stairs", "at": 2, "name": "我们", "words": "爬两次 1 级", "auto": true}, {"op": "pointer", "id": "stairs", "name": "我们", "words": "一次爬 2 级"}, {"op": "pointer", "id": "stairs", "at": 2, "name": "我们", "words": "一次爬 2 级", "auto": true}, {"op": "pointer", "id": "stairs", "name": "我们", "words": "一次爬 2 级", "auto": true}]},
+  {"section": "derive", "say": "所以 f[2] 是 2。", "do": [{"op": "set", "id": "f", "at": 2, "value": 2}], "label": "f2"},
+  {"section": "derive", "say": "爬到第 3 级，最后一步是从第 2 级或者第 1 级上来的。", "do": [{"op": "plain", "id": "f", "at": 2}, {"op": "pink", "id": "f", "at": 3, "words": "爬到第 3 级"}, {"op": "arrow", "from": {"id": "stairs", "at": 2}, "to": {"id": "stairs", "at": 3}, "name": "u1", "label": "1", "words": "从第 2 级"}, {"op": "arrow", "from": {"id": "stairs", "at": 1}, "to": {"id": "stairs", "at": 3}, "name": "u2", "label": "2", "words": "第 1 级上来的"}]},
+  {"section": "derive", "say": "所以 f[3] 是 f[2] 与 f[1] 相加，2 加 1 等于 3。", "do": [{"op": "unarrow", "name": "u1"}, {"op": "unarrow", "name": "u2"}, {"op": "fill", "id": "f", "at": 3, "sources": [{"id": "f", "at": 2}, {"id": "f", "at": 1}], "expr": "{0} + {1}", "words": "2 加 1 等于 3"}], "label": "f3"},
+  {"section": "derive", "say": "到第 4 级也一样，要看第 3 级和第 2 级。", "do": [{"op": "plain", "id": "f", "at": 3}, {"op": "pink", "id": "f", "at": 4, "words": "到第 4 级也一样"}, {"op": "arrow", "from": {"id": "stairs", "at": 3}, "to": {"id": "stairs", "at": 4}, "name": "u3", "label": "1", "words": "第 3 级"}, {"op": "arrow", "from": {"id": "stairs", "at": 2}, "to": {"id": "stairs", "at": 4}, "name": "u4", "label": "2", "words": "第 2 级"}]},
+  {"section": "derive", "say": "f[4] 等于 f[3] 加 f[2]，3 加 2 等于 5。", "do": [{"op": "unarrow", "name": "u3"}, {"op": "unarrow", "name": "u4"}, {"op": "fill", "id": "f", "at": 4, "sources": [{"id": "f", "at": 3}, {"id": "f", "at": 2}], "expr": "{0} + {1}", "words": "3 加 2 等于 5"}], "label": "f4"},
+  {"section": "derive", "say": "这个 5，和前面一种一种数的结果相同。", "do": [{"op": "blink", "id": "f", "at": 4}]},
+  {"section": "mistake", "say": "有的朋友会只写好 f[1]，从第 2 级开始就用加法来算。", "do": [{"op": "clearPink"}, {"op": "hide", "id": "stairs"}, {"op": "show", "id": "bad"}, {"op": "code", "id": "bad", "text": "f[1] = 1;\nfor (int i = 2; i <= n; i++) {\n  f[i] = f[i - 1] + f[i - 2];\n}"}]},
+  {"section": "mistake", "say": "这样算 f[2] 时就要用到 f[0]，而 f[0] 是 0。", "do": [{"op": "show", "id": "badcalc", "words": "这样算 f[2] 时就要用到 f[0]"}, {"op": "pink", "id": "badcalc", "at": 4, "words": "f[0] 是 0"}]},
+  {"section": "mistake", "say": "结果 f[2] 成了 1，少了一次爬 2 级的那种。", "do": [{"op": "plain", "id": "badcalc", "at": 4}, {"op": "write", "id": "badcalc", "parts": [" = ", "1 + 0", " = ", "1"], "words": "f[2] 成了 1"}, {"op": "pink", "id": "badcalc", "at": 8, "words": "f[2] 成了 1", "auto": true}]},
+  {"section": "mistake", "say": "所以前两级要先写好，加法从第 3 级开始。", "do": [{"op": "clearPink"}, {"op": "hide", "id": "bad"}, {"op": "hide", "id": "badcalc"}]},
+  {"section": "rule", "say": "我们把刚才的算法写成一般的式子。", "do": [{"op": "show", "id": "eq"}]},
+  {"section": "rule", "say": "f[i] 是爬到第 i 级的方法数。", "do": [{"op": "pink", "id": "eq", "at": 0}]},
+  {"section": "rule", "say": "最后一步爬 1 级，是从第 i - 1 级上来的，有 f[i - 1] 种。", "do": [{"op": "plain", "id": "eq", "at": 0}, {"op": "write", "id": "eq", "parts": [" = ", "f[i - 1]"], "words": "有 f[i - 1] 种"}, {"op": "pink", "id": "eq", "at": 2, "words": "有 f[i - 1] 种", "auto": true}]},
+  {"section": "rule", "say": "最后一步爬 2 级，是从第 i - 2 级上来的，有 f[i - 2] 种。", "do": [{"op": "plain", "id": "eq", "at": 2}, {"op": "write", "id": "eq", "parts": [" + ", "f[i - 2]"], "words": "有 f[i - 2] 种"}, {"op": "pink", "id": "eq", "at": 4, "words": "有 f[i - 2] 种", "auto": true}]},
+  {"section": "rule", "say": "两种情况相加，得到 f[i]。", "do": [{"op": "plain", "id": "eq", "at": 4}, {"op": "blink", "id": "eq", "at": 0}]},
+  {"section": "code", "say": "下面来写代码。", "do": [{"op": "hide", "id": "prob"}, {"op": "show", "id": "code"}, {"op": "code", "id": "code", "text": "#include <iostream>\nusing namespace std;\n\nint main() {\n  return 0;\n}"}]},
+  {"section": "code", "say": "先开一个数组 f，n 最大是 45，开 50 个就够了。", "do": [{"op": "code", "id": "code", "text": "#include <iostream>\nusing namespace std;\n\nint f[50];\nint n;\n\nint main() {\n  return 0;\n}"}, {"op": "lines", "id": "code", "lines": [4, 5]}]},
+  {"section": "code", "say": "然后读入 n。", "do": [{"op": "code", "id": "code", "text": "#include <iostream>\nusing namespace std;\n\nint f[50];\nint n;\n\nint main() {\n  cin >> n;\n  return 0;\n}"}, {"op": "lines", "id": "code", "lines": [8, 8]}]},
+  {"section": "code", "say": "前两级先写好，f[1] 是 1，f[2] 是 2。", "do": [{"op": "code", "id": "code", "text": "#include <iostream>\nusing namespace std;\n\nint f[50];\nint n;\n\nint main() {\n  cin >> n;\n  f[1] = 1;\n  f[2] = 2;\n  return 0;\n}", "words": "前两级先写好"}, {"op": "lines", "id": "code", "lines": [9, 10]}, {"op": "white", "id": "f", "at": [1, 2], "many": true, "words": "f[1] 是 1，f[2] 是 2"}]},
+  {"section": "code", "say": "从第 3 级开始，每一级都等于前两级加起来。", "do": [{"op": "plain", "id": "f", "at": [1, 2], "many": true}, {"op": "code", "id": "code", "text": "#include <iostream>\nusing namespace std;\n\nint f[50];\nint n;\n\nint main() {\n  cin >> n;\n  f[1] = 1;\n  f[2] = 2;\n  for (int i = 3; i <= n; i++) {\n    f[i] = f[i - 1] + f[i - 2];\n  }\n  return 0;\n}", "words": "从第 3 级开始"}, {"op": "lines", "id": "code", "lines": [11, 13]}, {"op": "white", "id": "eq", "at": [2, 4], "many": true, "words": "每一级都等于前两级加起来"}]},
+  {"section": "code", "say": "最后输出 f[n]，这就是方法数。", "do": [{"op": "plain", "id": "eq", "at": [2, 4], "many": true}, {"op": "code", "id": "code", "text": "#include <iostream>\nusing namespace std;\n\nint f[50];\nint n;\n\nint main() {\n  cin >> n;\n  f[1] = 1;\n  f[2] = 2;\n  for (int i = 3; i <= n; i++) {\n    f[i] = f[i - 1] + f[i - 2];\n  }\n  cout << f[n] << endl;\n  return 0;\n}", "words": "最后输出 f[n]"}, {"op": "lines", "id": "code", "lines": [14, 14]}, {"op": "blink", "id": "f", "at": 4, "words": "这就是方法数"}]},
+  {"section": "test", "say": "我们用 4 级来试一试。", "do": [{"op": "lines", "id": "code", "lines": null}, {"op": "show", "id": "term"}, {"op": "print", "id": "term", "kind": "in", "text": "4"}]},
+  {"section": "test", "say": "输出 5，和推导的结果相同。", "do": [{"op": "print", "id": "term", "text": "5"}]},
+  {"section": "test", "say": "再试一个最大的，45 级。", "do": [{"op": "print", "id": "term", "kind": "in", "text": "45"}]},
+  {"section": "test", "say": "输出 1836311903，还在 int 装得下的范围里。", "do": [{"op": "print", "id": "term", "text": "1836311903"}]}
+ ]
+}
